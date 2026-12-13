@@ -444,3 +444,21 @@ html[data-v="a"] .vb,html[data-v="b"] .va{display:none!important}
   .nucleo{position:static;transform:none;width:auto;border-radius:12px;aspect-ratio:auto;align-items:flex-start;text-align:left;box-shadow:none;opacity:1}
 }
 @media (prefers-reduced-motion:reduce){.anim .objetivos li{color:#000}.objetivos li::after{transform:scale(1)}}
+
+/* Desde 1997 bajo el logo y franja de trayectoria sobre la imagen de portada (13-12-2026) */
+.logo{flex-wrap:wrap;line-height:1}
+.logo small{flex-basis:100%;margin-top:3px;font:500 8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-500)}
+.foot .logo small{color:#a9a79f}
+.hero-marcas{position:absolute;z-index:3;left:max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)));bottom:34px;display:flex;align-items:center;gap:22px}
+.hm-cifras{font:500 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-700);white-space:nowrap}
+.hero-marcas ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:18px}
+.hero-marcas img{display:block;width:auto;height:15px;filter:grayscale(1) contrast(1.1);opacity:.62}
+.hero-marcas .h-mcd{height:17px;filter:grayscale(1) brightness(.45) contrast(1.4)}
+.hero-marcas .h-mich{height:10px}
+.hero-marcas .h-sprite{filter:grayscale(1) brightness(.5) contrast(1.3)}
+@media (max-width:820px){
+  .hero-marcas{left:14px!important;right:14px;bottom:14px;justify-content:center;flex-wrap:wrap;gap:6px 14px;padding:8px 12px;border-radius:14px;background:rgba(246,245,240,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .hm-cifras{flex-basis:100%;text-align:center;font-size:10px}
+  .hero-marcas ul{gap:14px}
+  .hero-marcas img{height:12px}.hero-marcas .h-mcd{height:14px}.hero-marcas .h-mich{height:8px}
+}
