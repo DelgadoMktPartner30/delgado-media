@@ -43,7 +43,8 @@
   var top = $('#top'), heroArt = $('#hero-art'), hero = $('#portada');
   var etapas = $$('.etapa'), indicador = $('#indicador'), enlaces = $$('#indicador a');
   var recorrido = $('#recorrido'), hilo = { svg: $('#hilo-svg'), base: $('#hilo-base'), tinta: $('#hilo-tinta'), punto: $('#hilo-punto'), len: 0 };
-  var esc = $('#sistema-esc'), lienzo = $('#lienzo'), caps = $$('#capacidades li'), e5 = $('#e5');
+  var esc = $('#sistema-esc'), lienzo = $('#lienzo'), caps = $$('#capacidades li'), e5 = $('#e5'), objetivos = $$('#objetivos li');
+  if (reduce) objetivos.forEach(function (li) { li.classList.add('on'); });
   var vh = window.innerHeight, ancho = window.innerWidth, geo = {};
   /* The thesis of "¿Cómo funciona?" lights up word by word as it is read */
   var tesis = $('#tesis'), palabras = [];
@@ -111,7 +112,7 @@
     });
     var enSistema = geo.eH && mid >= geo.eTop && mid < geo.eTop + geo.eH;
     if (indicador) {
-      var visible = activa > 0 || enSistema;
+      var visible = activa > 0 && !enSistema;
       indicador.classList.toggle('on', visible);
       enlaces.forEach(function (a) {
         var n = +a.dataset.e, ahora = enSistema ? 4 : activa;
@@ -135,6 +136,10 @@
       palabras.forEach(function (w, i) { w.classList.toggle('on', i < nw); });
     }
 
+    if (objetivos.length && !reduce) {
+      objetivos.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top < vh * 0.72); });
+    }
+
     if (e5 && caps.length) {
       var p5 = clamp((y + vh * 0.7 - e5._top) / (e5._h * 0.6), 0, 1);
       var n = reduce ? caps.length : Math.round(p5 * caps.length);
@@ -142,7 +147,7 @@
     }
 
     if (lienzo && geo.eH && ancho > 900 && !reduce) {
-      var qv = clamp((y - geo.eTop) / (geo.eH - vh) * 1.5, 0, 1);
+      var qv = clamp((y - geo.eTop + vh * 0.5) / (geo.eH - vh * 0.5) * 1.4, 0, 1);
       lienzo.style.setProperty('--q', qv.toFixed(3));
     } else if (lienzo) { lienzo.style.setProperty('--q', 1); }
   }
@@ -151,44 +156,6 @@
   window.addEventListener('resize', function () { clearTimeout(medir._t); medir._t = setTimeout(medir, 120); });
   window.addEventListener('load', medir);
   medir();
-
-  /* Delgado OS demo: fictitious data, real system screens */
-  var panel = $('#os-panel');
-  var PANELES = {
-    resumen: '<div class="os-cab"><b>Cuadro de mando · Empresa demostración S.L.</b><span class="demo-tag">Datos de demostración</span></div>' +
-      '<div class="kpis"><div class="kpi"><small>Facturación vs objetivo</small><b>78 %</b><em>+6 pts</em></div><div class="kpi"><small>Clientes nuevos · trimestre</small><b>14 / 20</b></div><div class="kpi"><small>Oportunidades abiertas</small><b>31</b></div><div class="kpi"><small>Avance del plan</small><b>64 %</b></div></div>' +
-      '<div class="dos-col"><div class="panel"><h4>Origen de las ventas del trimestre</h4><div class="barra"><span>Equipo comercial</span><span class="b"><i style="--v:38%"></i></span><span class="v">38 %</span></div><div class="barra" style="margin-top:7px"><span>Recomendación</span><span class="b"><i style="--v:24%"></i></span><span class="v">24 %</span></div><div class="barra" style="margin-top:7px"><span>Web y buscadores</span><span class="b"><i style="--v:18%"></i></span><span class="v">18 %</span></div><div class="barra" style="margin-top:7px"><span>Ferias y eventos</span><span class="b"><i style="--v:12%"></i></span><span class="v">12 %</span></div><div class="barra" style="margin-top:7px"><span>Campañas</span><span class="b"><i style="--v:8%"></i></span><span class="v">8 %</span></div><table style="margin-top:12px"><tr><th>Ventas cerradas</th><th>Ticket medio</th><th>Margen</th></tr><tr><td>62</td><td>3.200 €</td><td>31 %</td></tr></table></div>' +
-      '<div class="panel"><h4>Delgado OS ha detectado</h4><ul class="aprende"><li><span>Las ventas por recomendación cierran el doble de rápido.</span><em>Propuesta: programa de prescriptores</em><span class="chip w">Por aprobar</span></li><li><span>La feria de abril trajo 9 oportunidades a menor coste que las campañas.</span><em>Ajuste: repetir en la próxima edición</em><span class="chip ok">Aprobado</span></li><li><span>Los contactos de redes sociales apenas llegan a reunión.</span><em>Ajuste: reducir inversión y reforzar búsqueda local</em><span class="chip">En revisión</span></li></ul></div></div>',
-    mapa: '<div class="os-cab"><b>Mapa estratégico</b><span class="demo-tag">Datos de demostración</span></div>' +
-      '<div class="mapa"><div><b>Causa</b><span>Por qué existe la empresa y qué cambia en sus clientes.</span></div><div><b>Concepto</b><span>La idea que acompaña cada acción de comunicación.</span></div><div><b>Público</b><span>Gerentes de pymes industriales de la Comunidad Valenciana.</span></div><div><b>Objetivo</b><span>40 oportunidades cualificadas al trimestre.</span></div><div><b>Canales</b><span>Búsqueda, LinkedIn, ferias y red de prescriptores.</span></div><div><b>Mensajes</b><span>Tres mensajes clave por segmento.</span></div><div><b>Prioridades</b><span>1. Web y SEO · 2. Prospección · 3. Campañas.</span></div><div><b>Indicadores</b><span>Leads, reuniones, propuestas y ventas.</span></div></div>',
-    plan: '<div class="os-cab"><b>Plan de acción · responsables y tareas</b><span class="demo-tag">Datos de demostración</span></div>' +
-      '<div class="panel"><table><tr><th>Acción</th><th>Responsable</th><th>Fecha</th><th>Estado</th></tr><tr><td>Nueva web orientada a captar</td><td>Equipo web</td><td>15 mar</td><td><span class="chip ok">Hecha</span></td></tr><tr><td>Campaña de búsqueda local</td><td>Publicidad</td><td>22 mar</td><td><span class="chip ok">Activa</span></td></tr><tr><td>Prospección LinkedIn a 120 gerentes</td><td>Inteligencia comercial</td><td>30 mar</td><td><span class="chip w">En curso</span></td></tr><tr><td>Presencia en feria del sector</td><td>Dirección</td><td>12 abr</td><td><span class="chip">Preparando</span></td></tr><tr><td>Newsletter a clientes actuales</td><td>Contenidos</td><td>18 abr</td><td><span class="chip">Planificada</span></td></tr></table></div>',
-    campanas: '<div class="os-cab"><b>Campañas · inversión y resultados</b><span class="demo-tag">Datos de demostración</span></div>' +
-      '<div class="kpis"><div class="kpi"><small>Inversión del mes</small><b>1.850 €</b></div><div class="kpi"><small>Contactos</small><b>88</b></div><div class="kpi"><small>Cualificados</small><b>38</b></div><div class="kpi"><small>Coste por cualificado</small><b>49 €</b></div></div>' +
-      '<div class="panel"><h4>Por plataforma</h4><div class="barra"><span>Google Ads</span><span class="b"><i style="--v:72%"></i></span><span class="v">52</span></div><div class="barra" style="margin-top:8px"><span>Meta Ads</span><span class="b"><i style="--v:38%"></i></span><span class="v">27</span></div><div class="barra" style="margin-top:8px"><span>LinkedIn Ads</span><span class="b"><i style="--v:14%"></i></span><span class="v">9</span></div></div>',
-    seo: '<div class="os-cab"><b>SEO y visibilidad</b><span class="demo-tag">Datos de demostración</span></div>' +
-      '<div class="kpis"><div class="kpi"><small>Clics orgánicos · 4 sem.</small><b>1.240</b><em>+18 %</em></div><div class="kpi"><small>Búsquedas en top 10</small><b>46</b></div><div class="kpi"><small>Citas en respuestas de IA</small><b>7</b></div><div class="kpi"><small>Valoración Google</small><b>4,8 ★</b></div></div>' +
-      '<div class="panel"><h4>Búsquedas que más crecen</h4><table><tr><th>Búsqueda</th><th>Posición</th><th>Clics</th></tr><tr><td>servicio + ciudad</td><td>3</td><td>212</td></tr><tr><td>empresa de servicio industrial</td><td>5</td><td>96</td></tr><tr><td>precio servicio</td><td>8</td><td>41</td></tr></table></div>',
-    comercial: '<div class="os-cab"><b>Prospección y CRM</b><span class="demo-tag">Datos de demostración</span></div>' +
-      '<div class="kpis"><div class="kpi"><small>Contactos preparados</small><b>120</b></div><div class="kpi"><small>Respondieron</small><b>23</b></div><div class="kpi"><small>Reuniones</small><b>6</b></div><div class="kpi"><small>Propuestas</small><b>3</b></div></div>' +
-      '<div class="panel"><h4>Oportunidades (sincronizadas con el CRM)</h4><table><tr><th>Empresa</th><th>Etapa</th><th>Próximo paso</th></tr><tr><td>Industrias Ejemplo</td><td><span class="chip ok">Propuesta</span></td><td>Llamada el jueves</td></tr><tr><td>Grupo Demostración</td><td><span class="chip w">Reunión</span></td><td>Preparar diagnóstico</td></tr><tr><td>Talleres Muestra</td><td><span class="chip">Contactado</span></td><td>Seguimiento en 7 días</td></tr></table></div>',
-    indicadores: '<div class="os-cab"><b>Indicadores · de resultados a decisiones</b><span class="demo-tag">Datos de demostración</span></div>' +
-      '<div class="panel"><h4>Embudo del trimestre</h4><div class="barra"><span>Visitas</span><span class="b"><i style="--v:100%"></i></span><span class="v">6.420</span></div><div class="barra" style="margin-top:8px"><span>Contactos</span><span class="b"><i style="--v:42%"></i></span><span class="v">264</span></div><div class="barra" style="margin-top:8px"><span>Cualificados</span><span class="b"><i style="--v:24%"></i></span><span class="v">112</span></div><div class="barra" style="margin-top:8px"><span>Reuniones</span><span class="b"><i style="--v:10%"></i></span><span class="v">31</span></div><div class="barra" style="margin-top:8px"><span>Ventas</span><span class="b"><i style="--v:5%"></i></span><span class="v">9</span></div><p style="margin:12px 0 0;color:var(--ink-500)">Decisión propuesta: reforzar búsqueda local y pausar el anuncio con menor conversión. La aprueba una persona.</p></div>'
-  };
-  function pintar(k) { if (panel) panel.innerHTML = PANELES[k] || ''; }
-  pintar('resumen');
-  $$('#os [role=tab]').forEach(function (b, i, todos) {
-    b.addEventListener('click', function () {
-      todos.forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
-      pintar(b.dataset.p); evento('interaccion_os', { seccion: b.dataset.p });
-    });
-    b.tabIndex = i === 0 ? 0 : -1;
-    b.addEventListener('keydown', function (e) {
-      var k = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-      if (!k) return; e.preventDefault();
-      var n = todos[(i + k + todos.length) % todos.length]; n.focus(); n.click();
-    });
-  });
 
   /* Case videos */
   $$('.caso .video').forEach(function (c) {
