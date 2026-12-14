@@ -251,8 +251,8 @@ fieldset.field{border:0;padding:0;margin:0}
 .wa img{filter:invert(1)}
 .wa.off{opacity:0;transform:scale(.8);pointer-events:none}
 @media (max-width:1100px){.wa{bottom:74px}}
-.toast{position:fixed;left:50%;bottom:24px;z-index:40;transform:translate(-50%,140%);background:#fff;color:#000;border-radius:12px;padding:14px 18px;box-shadow:0 20px 40px -12px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:2px;max-width:min(92vw,420px);transition:transform .35s var(--ease)}
-.toast.on{transform:translate(-50%,0)}.toast.err b{color:#a3201b}
+.toast{position:fixed;left:50%;bottom:24px;z-index:40;transform:translate(-50%,140%);background:#fff;color:#000;border-radius:12px;padding:14px 18px;box-shadow:0 20px 40px -12px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:2px;max-width:min(92vw,420px);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s var(--ease)}.toast.err b{color:#a3201b}
 
 /* Progressive reveal */
 .anim [data-rev]{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -446,9 +446,9 @@ html[data-v="a"] .vb,html[data-v="b"] .va{display:none!important}
 @media (prefers-reduced-motion:reduce){.anim .objetivos li{color:#000}.objetivos li::after{transform:scale(1)}}
 
 /* Desde 1997 bajo el logo y franja de trayectoria sobre la imagen de portada (13-12-2026) */
-.logo{flex-wrap:wrap;line-height:1}
-.logo small{flex-basis:100%;margin-top:3px;font:500 8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-500)}
-.foot .logo small{color:#a9a79f}
+.logo{line-height:1}
+.logo small{align-self:center;margin-left:14px;padding:3px 0 3px 14px;border-left:1px solid var(--ink-100);font:400 13px/1 var(--sans);letter-spacing:0;color:var(--ink-500);white-space:nowrap}
+.foot .logo small{color:#a9a79f;border-left-color:rgba(255,255,255,.22)}
 .hero-marcas{position:absolute;z-index:3;left:max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)));bottom:34px;display:flex;align-items:center;gap:22px}
 .hm-cifras{font:500 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-700);white-space:nowrap}
 .hero-marcas ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:18px}
