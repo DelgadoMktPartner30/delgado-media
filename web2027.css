@@ -462,3 +462,12 @@ html[data-v="a"] .vb,html[data-v="b"] .va{display:none!important}
   .hero-marcas ul{gap:14px}
   .hero-marcas img{height:12px}.hero-marcas .h-mcd{height:14px}.hero-marcas .h-mich{height:8px}
 }
+
+/* Fotos 2027 (16/12/2026): portada fotográfica, «Para quién» y franja antes del contacto */
+.hero-art img{object-position:62% 50%}
+.pq-foto{margin:18px 0 0;border-radius:20px;overflow:hidden;aspect-ratio:16/7}
+.pq-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.franja-foto{position:relative;height:clamp(260px,38vw,560px);overflow:hidden;background:#000}
+.franja-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+.franja-foto::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to bottom,transparent,#000)}
+@media (max-width:760px){.pq-foto{aspect-ratio:4/3}}
