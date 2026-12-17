@@ -496,8 +496,9 @@ html[data-v="a"] .vb,html[data-v="b"] .va{display:none!important}
 }
 
 /* Prueba «departamento de marketing externo» (17/12/2026): necesidad, organigrama integrado, CTA a la agenda */
-.hero .sub-lema{display:block;margin-bottom:10px;font-weight:500;color:#000;font-size:1.08em;letter-spacing:-.015em}
-@media (min-width:821px){.portada-foto .hero .sub-lema{color:#fff}}
+.hero-tit{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px)}
+.h1-lema{margin:0;font-size:clamp(1.25rem,.95rem + 1.1vw,1.9rem);line-height:1.2;font-weight:500;letter-spacing:-.03em;color:#000;text-wrap:balance}
+@media (min-width:821px){.portada-foto .hero .hero-tit{grid-column:1;grid-row:1/4;align-self:end}.portada-foto .hero .h1-lema{color:#fff}}
 .necesidad .funciona-tesis{margin-top:0;max-width:16ch;font-size:clamp(2.4rem,1.2rem + 4.2vw,5.4rem);line-height:1.02;letter-spacing:-.05em}
 .nec-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px clamp(40px,6vw,104px);align-items:start}
 .nec-intro{margin:0;font-size:clamp(1.06rem,1rem + .3vw,1.22rem);line-height:1.6;color:var(--ink-700);max-width:40ch}
