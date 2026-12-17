@@ -494,3 +494,41 @@ html[data-v="a"] .vb,html[data-v="b"] .va{display:none!important}
   .portada-foto .top:not(.solid) .logo small{color:rgba(255,255,255,.72);border-left-color:rgba(255,255,255,.3)}
   .portada-foto .top:not(.solid) .nav a:not(.btn){color:rgba(255,255,255,.9)}
 }
+
+/* Prueba «departamento de marketing externo» (17/12/2026): necesidad, organigrama integrado, CTA a la agenda */
+.hero .sub-lema{display:block;margin-bottom:10px;font-weight:500;color:#000;font-size:1.08em;letter-spacing:-.015em}
+@media (min-width:821px){.portada-foto .hero .sub-lema{color:#fff}}
+.necesidad .funciona-tesis{margin-top:0;max-width:16ch;font-size:clamp(2.4rem,1.2rem + 4.2vw,5.4rem);line-height:1.02;letter-spacing:-.05em}
+.nec-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px clamp(40px,6vw,104px);align-items:start}
+.nec-intro{margin:0;font-size:clamp(1.06rem,1rem + .3vw,1.22rem);line-height:1.6;color:var(--ink-700);max-width:40ch}
+.nec-preguntas{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink-100)}
+.nec-preguntas li{padding:clamp(18px,2vw,26px) 0;border-top:1px solid var(--ink-100);font-size:clamp(1.35rem,1rem + 1.3vw,2.2rem);line-height:1.18;font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+.nec-cierre{max-width:none}
+.nec-cierre span,.signoff span{color:var(--amarillo-600,#d9c800)}
+.necesidad .pq-sectores{margin-top:18px}
+.necesidad .pq-foto{margin-top:clamp(36px,5vw,64px)}
+@media (max-width:900px){.nec-grid{grid-template-columns:1fr}}
+.org-empresa{position:relative;margin:0;padding-top:clamp(52px,5vw,64px);border:1px dashed var(--ink-300);background:var(--piedra)}
+.o-marco{position:absolute;left:18px;top:16px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-500)}
+.org-empresa .o-base b{font-weight:600}
+.org-empresa .o-sis{display:flex;flex-direction:column;gap:4px;align-items:center;width:100%;margin-top:14px;padding:12px 14px;border-radius:10px;text-align:center}
+.org-empresa .o-sis b{font:600 14px/1.2 var(--sans)}
+.org-empresa .o-sis span{font:500 11.5px/1.35 var(--mono);letter-spacing:.02em}
+.integra-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:clamp(56px,7vw,96px)}
+.integra-pie .integra-cierre{margin:0}
+
+.obj-texto{display:flex;flex-direction:column;gap:22px;position:sticky;top:120px}
+@media (max-width:900px){.obj-texto{position:static}}
+.equipo-fin{padding:0 var(--gut) clamp(60px,8vw,110px);display:flex;justify-content:center;text-align:center}
+#sistema{border-top:1px solid #2a2927}
+.os-t{max-width:18ch}
+.os-lista{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.os-lista li{padding:12px 0 12px 22px;border-top:1px solid #3a3936;color:#e2e0d8;font-size:clamp(1.02rem,1rem + .2vw,1.15rem);position:relative}
+.os-lista li::before{content:"";position:absolute;left:0;top:20px;width:7px;height:7px;border-radius:50%;background:var(--amarillo)}
+.casos-pie{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(36px,4vw,56px)}
+.casos-pie p{margin:0;font-size:clamp(1.15rem,1rem + .5vw,1.5rem);font-weight:500;letter-spacing:-.02em}
+.reserva{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(28px,3vw,40px)}
+.btn-grande{min-height:60px;padding:0 28px;font-size:clamp(1rem,.95rem + .3vw,1.15rem)}
+.btn-wa{color:#fff;font-size:16px;text-underline-offset:4px}
+.btn-white{background:#fff;color:#000}
+.form-t{margin:0 0 4px;color:#cfcdc4;font-size:16px}
