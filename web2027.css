@@ -533,3 +533,48 @@ html[data-v="a"] .vb,html[data-v="b"] .va{display:none!important}
 .btn-wa{color:#fff;font-size:16px;text-underline-offset:4px}
 .btn-white{background:#fff;color:#000}
 .form-t{margin:0 0 4px;color:#cfcdc4;font-size:16px}
+
+/* Optimización de conversión (prueba 17/12): recorrido más corto, día a día del departamento, cuadro de mando ilustrativo */
+:root{--sec:clamp(64px,7.5vw,120px)}
+.funciona-tesis{margin-bottom:clamp(32px,4vw,64px)}
+.funciona-cierre,.integra-cierre{margin-top:clamp(36px,4.5vw,64px)}
+.signoff{margin-top:clamp(36px,4.5vw,64px)}
+.exp-cifras{margin:clamp(28px,3.5vw,52px) 0 clamp(36px,4.5vw,64px)}
+.etapa .texto{padding:16svh 0 12svh;gap:16svh}
+.sistema-fin{padding-top:clamp(48px,6vw,96px)}
+.dia{list-style:none;margin:clamp(36px,4.5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:d}
+.dia li{counter-increment:d;display:flex;flex-direction:column;gap:8px;padding:18px 18px 20px;border-radius:12px;background:var(--papel);border:1px solid var(--ink-50);font-size:15px;line-height:1.4;color:var(--ink-800)}
+.dia li b{display:flex;align-items:center;gap:8px;font:500 11.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-500)}
+.dia li b::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--amarillo);box-shadow:0 0 0 1px var(--amarillo-600)}
+@media (max-width:1100px){.dia{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.dia{grid-template-columns:1fr}.dia li{flex-direction:row;align-items:baseline;gap:12px;padding:14px 16px}.dia li b{flex:none;width:112px}}
+.equipo-compacto .sistema-esc{height:auto}
+.equipo-compacto .sistema-pin{position:relative;height:auto;overflow:visible;padding:var(--sec) 0 clamp(24px,3vw,40px)}
+.equipo-compacto .lienzo{--q:1;max-width:620px;justify-self:end}
+.reserva-nota{font-size:15px;color:#cfcdc4}
+.os-demo{margin:clamp(8px,2vw,24px) 0 clamp(48px,6vw,88px);width:100%;max-width:1100px;text-align:left;border:1px solid #3a3936;border-radius:14px;overflow:hidden;background:#151514}
+.os-barra{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:12px 18px;border-bottom:1px solid #3a3936;font:500 12px/1.3 var(--mono)}
+.os-marca{color:#fff}.os-marca i{font-style:normal;color:#a9a79f}
+.os-aviso{color:#000;background:var(--amarillo);padding:3px 10px;border-radius:999px}
+.os-panel{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);gap:1px;background:#2a2a28}
+.os-card{background:#151514;padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.os-card h3{margin:0;font:500 11.5px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#a9a79f}
+.os-gran{margin:0;font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:500;letter-spacing:-.04em;color:#fff;line-height:1.05}
+.os-sub{margin:0;font-size:13.5px;color:#a9a79f;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.os-prog{height:6px;border-radius:999px;background:#2f2f2c;overflow:hidden;margin-top:4px}
+.os-prog i,.os-obj li i{display:block;height:100%;width:var(--v);background:var(--amarillo);border-radius:inherit}
+.os-obj,.os-acc{grid-column:span 2}
+.os-evo{grid-column:span 1}
+.os-obj ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.os-obj li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px;color:#e2e0d8}
+.os-obj li b{font-weight:500;color:#fff}
+.os-obj li i{grid-column:1/-1;width:100%;height:5px;border-radius:999px;background:linear-gradient(90deg,var(--amarillo) var(--v),#2f2f2c var(--v))}
+.os-acc table{width:100%;border-collapse:collapse;font-size:13.5px;color:#e2e0d8}
+.os-acc th{text-align:left;font-weight:500;color:#a9a79f;font-size:12px;padding:0 8px 6px 0}
+.os-acc td{padding:8px 8px 8px 0;border-top:1px solid #2f2f2c}
+.os-evo svg{width:100%;height:auto;max-height:110px}
+.os-ley{display:inline-block;width:14px;height:0;border-top:2px dashed #6b6a64;margin-left:8px}
+.os-ley-a{border-top:2.5px solid var(--amarillo);margin-left:0}
+@media (max-width:900px){.os-panel{grid-template-columns:1fr 1fr}.os-obj,.os-acc{grid-column:1/-1}}
+@media (max-width:520px){.os-evo{grid-column:1/-1}}
+@media (max-width:520px){.os-panel{grid-template-columns:1fr}.os-acc td:nth-child(2),.os-acc th:nth-child(2){display:none}}
